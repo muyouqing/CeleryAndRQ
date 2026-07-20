@@ -117,19 +117,3 @@ Both frameworks distributed the 200-job batch across all 4 worker processes in t
 
 For a financial-analysis job queue that's expected to grow (more job types, priority routing, eventual multi-node scale), **Celery** is the safer long-term bet despite the steeper initial setup. If the workload stays simple and small, **RQ**'s lower cognitive overhead is a legitimate reason to prefer it — just budget time to configure `--with-scheduler` and to build your own dead-worker/crash-recovery monitoring if that matters for the use case.
 
-## Publishing to GitHub
-
-This repo was built and committed locally. To publish it:
-
-```bash
-# Option A: gh CLI
-brew install gh
-gh auth login
-gh repo create CeleryAndRQ --public --source=. --remote=origin --push
-
-# Option B: manual
-# (create an empty repo named CeleryAndRQ on github.com first)
-git remote add origin https://github.com/<your-username>/CeleryAndRQ.git
-git branch -M main
-git push -u origin main
-```
