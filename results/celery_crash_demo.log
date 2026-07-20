@@ -1,0 +1,54 @@
+ 
+ -------------- worker1@quans-MacBook-Pro.local v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- macOS-26.5.2-arm64-arm-64bit 2026-07-19 21:33:12
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         financial_analysis:0x10373e700
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/1
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . analyze_symbol_task
+  . flaky_analyze_symbol_task
+  . slow_crash_demo_task
+
+[2026-07-19 21:33:12,205: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-07-19 21:33:12,206: INFO/MainProcess] mingle: searching for neighbors
+[2026-07-19 21:33:13,214: INFO/MainProcess] mingle: all alone
+[2026-07-19 21:33:13,229: INFO/MainProcess] worker1@quans-MacBook-Pro.local ready.
+[2026-07-19 21:33:16,097: INFO/MainProcess] Task slow_crash_demo_task[3190b15e-e71f-4714-ae1e-61a08c2b1dc0] received
+[2026-07-19 21:33:16,104: WARNING/ForkPoolWorker-1] [celery] starting slow task for CRASH_SYM, pid=31312
+ 
+ -------------- worker2@quans-MacBook-Pro.local v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- macOS-26.5.2-arm64-arm-64bit 2026-07-19 21:33:19
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         financial_analysis:0x105b8a700
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/1
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . analyze_symbol_task
+  . flaky_analyze_symbol_task
+  . slow_crash_demo_task
+
+[2026-07-19 21:33:19,304: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-07-19 21:33:19,307: INFO/MainProcess] mingle: searching for neighbors
+[2026-07-19 21:33:20,315: INFO/MainProcess] mingle: all alone
+[2026-07-19 21:33:20,328: INFO/MainProcess] worker2@quans-MacBook-Pro.local ready.
+
+worker: Warm shutdown (MainProcess)

@@ -1,0 +1,15 @@
+21:20:14 Worker 20c1a3033cf54bb89f5a93708a43efe9: started with PID 31007, version 2.8.0
+21:20:14 Worker 20c1a3033cf54bb89f5a93708a43efe9: subscribing to channel rq:pubsub:20c1a3033cf54bb89f5a93708a43efe9
+21:20:14 *** Listening on financial_analysis...
+21:20:14 Acquired scheduler lock for financial_analysis
+21:20:14 Scheduler for financial_analysis started with PID 31009
+21:20:14 Worker 20c1a3033cf54bb89f5a93708a43efe9: cleaning registries for queue: financial_analysis
+21:20:17 financial_analysis: rq_app.tasks.flaky_analyze_symbol_task('RETRY_SYM', [100.0, 99.33886847187355, 98.3745300865399, 97.43494004284038, 98.39903625..., 10, 0.7) (2aad8c12-bbbe-42a9-a724-644ad4b144b5)
+[rq] attempt for RETRY_SYM, retries_left=3
+21:20:17 Successfully completed rq_app.tasks.flaky_analyze_symbol_task('RETRY_SYM', [100.0, 99.33886847187355, 98.3745300865399, 97.43494004284038, 98.39903625..., 10, 0.7) job in 0:00:00.003939s on worker 20c1a3033cf54bb89f5a93708a43efe9
+21:20:17 financial_analysis: Job OK (2aad8c12-bbbe-42a9-a724-644ad4b144b5)
+21:20:17 Result is kept for 500 seconds
+21:20:18 Worker 20c1a3033cf54bb89f5a93708a43efe9 [PID 31007]: warm shut down requested
+21:20:19 Scheduler stopping, releasing locks for financial_analysis...
+21:20:19 Scheduler with PID 31009 has stopped
+21:20:19 Worker 20c1a3033cf54bb89f5a93708a43efe9: unsubscribing from channel rq:pubsub:20c1a3033cf54bb89f5a93708a43efe9

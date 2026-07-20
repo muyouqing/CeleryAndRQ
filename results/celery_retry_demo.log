@@ -1,0 +1,39 @@
+ 
+ -------------- celery@quans-MacBook-Pro.local v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- macOS-26.5.2-arm64-arm-64bit 2026-07-19 21:20:00
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         financial_analysis:0x1006526d0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/1
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . analyze_symbol_task
+  . flaky_analyze_symbol_task
+  . slow_crash_demo_task
+
+[2026-07-19 21:20:00,579: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-07-19 21:20:00,580: INFO/MainProcess] mingle: searching for neighbors
+[2026-07-19 21:20:01,586: INFO/MainProcess] mingle: all alone
+[2026-07-19 21:20:01,599: INFO/MainProcess] celery@quans-MacBook-Pro.local ready.
+[2026-07-19 21:20:04,465: INFO/MainProcess] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] received
+[2026-07-19 21:20:04,471: WARNING/ForkPoolWorker-1] [celery] attempt 1 for RETRY_SYM
+[2026-07-19 21:20:04,483: INFO/ForkPoolWorker-1] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] retry: Retry in 1s: RuntimeError('simulated transient failure for RETRY_SYM')
+[2026-07-19 21:20:04,484: INFO/MainProcess] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] received
+[2026-07-19 21:20:05,478: WARNING/ForkPoolWorker-1] [celery] attempt 2 for RETRY_SYM
+[2026-07-19 21:20:05,482: INFO/ForkPoolWorker-1] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] retry: Retry in 2s: RuntimeError('simulated transient failure for RETRY_SYM')
+[2026-07-19 21:20:05,485: INFO/MainProcess] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] received
+[2026-07-19 21:20:07,485: WARNING/ForkPoolWorker-1] [celery] attempt 3 for RETRY_SYM
+[2026-07-19 21:20:07,490: INFO/ForkPoolWorker-1] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] retry: Retry in 4s: RuntimeError('simulated transient failure for RETRY_SYM')
+[2026-07-19 21:20:07,492: INFO/MainProcess] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] received
+[2026-07-19 21:20:11,491: WARNING/ForkPoolWorker-1] [celery] attempt 4 for RETRY_SYM
+[2026-07-19 21:20:11,492: INFO/ForkPoolWorker-1] Task flaky_analyze_symbol_task[ef4d8f9d-b712-4d31-af35-89cd8d12ea22] succeeded in 0.003628833999998804s: {'symbol': 'RETRY_SYM', 'n_points': 200, 'window': 10, 'sma_last': 103.0296381396204, 'ema_last': 102.94291273847574, 'worker': 'quans-MacBook-Pro.local-31001', 'attempts': 4}
+
+worker: Warm shutdown (MainProcess)

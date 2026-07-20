@@ -1,0 +1,12 @@
+21:33:55 Worker worker1: started with PID 31332, version 2.8.0
+21:33:55 Worker worker1: subscribing to channel rq:pubsub:worker1
+21:33:55 *** Listening on financial_analysis...
+21:33:55 Worker worker1: cleaning registries for queue: financial_analysis
+21:33:58 financial_analysis: rq_app.tasks.slow_crash_demo_task('CRASH_SYM', 6) (49e51ef9-1b42-4421-a1d5-4f908c427fb9)
+[rq] starting slow task for CRASH_SYM, pid=31339
+21:34:01 Worker worker2: started with PID 31341, version 2.8.0
+21:34:01 Worker worker2: subscribing to channel rq:pubsub:worker2
+21:34:01 *** Listening on financial_analysis...
+21:34:01 Worker worker2: cleaning registries for queue: financial_analysis
+21:34:24 Worker worker2 [PID 31341]: warm shut down requested
+21:34:24 Worker worker2: unsubscribing from channel rq:pubsub:worker2
